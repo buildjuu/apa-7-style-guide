@@ -1236,8 +1236,8 @@ document.addEventListener('click',function(e){
   var id=a.getAttribute('href').slice(1);if(!document.getElementById(id))return;
   e.preventDefault();go(id);
 });
-window.addEventListener('hashchange',function(){var id=location.hash.slice(1)||'preface';go(id,true);});
-window.addEventListener('popstate',function(){var id=location.hash.slice(1)||'preface';go(id,true);});
+window.addEventListener('hashchange',function(){var id=location.hash.slice(1)||'start';go(id,true);});
+window.addEventListener('popstate',function(){var id=location.hash.slice(1)||'start';go(id,true);});
 
 /* search */
 function norm(s){return s.toLowerCase();}
@@ -1260,7 +1260,7 @@ function runSearch(){
 function clearSearch(keepPart){
   searching=false;document.body.classList.remove('searching');qEl.value='';$('#qc').textContent='';
   $$('details.topic').forEach(function(t){t.style.display=''});
-  if(!keepPart){var id=location.hash.slice(1)||'preface';var el=document.getElementById(id);var ch=el?(el.closest('section.chapter')||el):document.getElementById('preface');showPart(ch.dataset.part);setCur(ch.id);}
+  if(!keepPart){var id=location.hash.slice(1)||'start';var el=document.getElementById(id);var ch=el?(el.closest('section.chapter')||el):document.getElementById('start');showPart(ch.dataset.part);setCur(ch.id);}
 }
 var qt;qEl.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(runSearch,120);});
 qEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();closeMenu();var f=$('.chapter:not(.off) details.topic:not([style*="none"])');if(f)f.scrollIntoView({block:'start'});}});
@@ -1305,7 +1305,7 @@ $('#chkClear').addEventListener('click',function(){chk={};ls('apa-chk','{}');$$(
 
 /* init */
 var id0=location.hash.slice(1);
-if(!id0||!document.getElementById(id0))id0='preface';
+if(!id0||!document.getElementById(id0))id0='start';
 go(id0,true);
 })();
 </script>
